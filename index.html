@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Launchpad | Complete Placement Portal & Prep Hub</title>
+  <meta name="description" content="An all-in-one preparation website and job portal featuring comprehensive subject notes, interactive quizzes, DSA tracker sheet, company hiring details, and a mock recruiter dashboard.">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    
+    <!-- --- SIDEBAR NAVIGATION --- -->
+    <aside class="sidebar">
+      <div class="logo-section">
+        <div class="logo-icon"><i class="fa-solid fa-rocket"></i></div>
+        <span class="logo-text">CareerLaunch</span>
+      </div>
+      
+      <nav class="nav-links">
+        <a class="nav-link active" data-view="view-dashboard">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" data-view="view-jobs">
+          <i class="fa-solid fa-briefcase"></i>
+          <span>Job Portal</span>
+        </a>
+        <a class="nav-link" data-view="view-prep">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>Prep Zone</span>
+        </a>
+        <a class="nav-link" data-view="view-dsa">
+          <i class="fa-solid fa-code"></i>
+          <span>DSA Tracker</span>
+        </a>
+        <a class="nav-link" data-view="view-companies">
+          <i class="fa-solid fa-building"></i>
+          <span>Company Hub</span>
+        </a>
+        <a class="nav-link" data-view="view-recruiter">
+          <i class="fa-solid fa-user-tie"></i>
+          <span>Recruiter Panel</span>
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="user-avatar">R</div>
+          <div class="user-info">
+            <span class="user-name">Rekha</span>
+            <span class="user-status">Online</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- --- MAIN PANEL AREA --- -->
+    <main class="main-content">
+      
+      <!-- Top Header -->
+      <header class="header">
+        <div class="page-title-area">
+          <h1 id="page-title-heading">Dashboard</h1>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary" onclick="appController.resetProgress()">
+            <i class="fa-solid fa-rotate-left"></i> Reset Progress
+          </button>
+          <div class="notification-bell">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-badge"></span>
+          </div>
+        </div>
+      </header>
+      
+      <!-- ==================== 1. DASHBOARD VIEW ==================== -->
+      <section id="view-dashboard" class="content-view active-view">
+        <div class="welcome-banner">
+          <div class="welcome-text">
+            <h2>Welcome back, Rekha!</h2>
+            <p>Your preparation scorecard is looking solid. Complete your topic-wise DSA sheets and apply for recent postings to boost your hiring chances.</p>
+          </div>
+          <div class="welcome-action">
+            <button class="btn btn-primary" onclick="appController.switchView('view-dsa')">
+              Continue DSA <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Quick Stat Highlights -->
+        <div class="stat-grid">
+          <div class="card stat-card card-primary">
+            <div class="stat-icon" style="background: rgba(99, 102, 241, 0.1); color: var(--primary-color);">
+              <i class="fa-solid fa-code"></i>
+            </div>
+            <div>
+              <div class="stat-val" id="stat-dsa-count">0 / 31</div>
+              <div class="stat-lbl">DSA Solved</div>
+            </div>
+          </div>
+          
+          <div class="card stat-card">
+            <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div>
+              <div class="stat-val" id="stat-applied-count">0</div>
+              <div class="stat-lbl">Jobs Applied</div>
+            </div>
+          </div>
+          
+          <div class="card stat-card">
+            <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--warning);">
+              <i class="fa-solid fa-square-poll-vertical"></i>
+            </div>
+            <div>
+              <div class="stat-val" id="stat-quiz-score">0%</div>
+              <div class="stat-lbl">Quiz Average</div>
+            </div>
+          </div>
+          
+          <div class="card stat-card">
+            <div class="stat-icon" style="background: rgba(244, 63, 94, 0.1); color: var(--danger);">
+              <i class="fa-solid fa-flag"></i>
+            </div>
+            <div>
+              <div class="stat-val" id="stat-revision-count">0</div>
+              <div class="stat-lbl">Needs Revision</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Row Layout -->
+        <div class="grid-main-side">
+          
+          <!-- Recent Postings & Goal Recommendations -->
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <div class="card">
+              <div class="card-header-flex">
+                <h3 class="card-title"><i class="fa-solid fa-bolt" style="color: var(--warning)"></i> Recommended Jobs</h3>
+                <span style="color: var(--text-secondary); font-size: 0.85rem; cursor: pointer;" onclick="appController.switchView('view-jobs')">View All</span>
+              </div>
+              <div id="dashboard-jobs-container" class="jobs-list-layout">
+                <!-- Javascript will load 3 top-fit jobs here -->
+              </div>
+            </div>
+            
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom: 16px;"><i class="fa-solid fa-circle-question" style="color: var(--info)"></i> Quick Preparation Guide</h3>
+              <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.95rem; margin-bottom: 16px;">
+                Familiarize yourself with hiring Blueprints in our <strong>Company Hub</strong> before taking mock online tests. Practice our <strong>Aptitude, Technical (DBMS/OS), and HR</strong> question sheets in the Prep Zone to score higher in placement qualifiers.
+              </p>
+              <div style="display: flex; gap: 12px;">
+                <button class="btn btn-secondary" onclick="appController.switchView('view-companies')">Explore Blueprints</button>
+                <button class="btn btn-primary" onclick="appController.switchView('view-prep')">Start Quizzes</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right Sidebar Stats -->
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <div class="card" style="text-align: center;">
+              <h3 class="card-title" style="justify-content: center; margin-bottom: 16px;">DSA Completion</h3>
+              <div class="progress-ring-container" style="position: relative;">
+                <svg class="progress-ring" width="160" height="160">
+                  <circle class="progress-ring-track" stroke="rgba(255,255,255,0.05)" stroke-width="8" fill="transparent" r="70" cx="80" cy="80"/>
+                  <circle id="dsa-progress-circle" class="progress-ring-circle" stroke="var(--primary-color)" stroke-width="8" stroke-dasharray="439.8" stroke-dashoffset="439.8" fill="transparent" r="70" cx="80" cy="80"/>
+                </svg>
+                <div class="progress-text-overlay">
+                  <span class="progress-number" id="dsa-progress-percent">0%</span>
+                  <span class="progress-label">Finished</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom: 16px;"><i class="fa-solid fa-list-check"></i> To-Do checklist</h3>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; color: var(--text-secondary); font-size: 0.9rem;">
+                <li style="display: flex; gap: 8px; align-items: flex-start;">
+                  <i class="fa-regular fa-square-check" style="color: var(--success); margin-top: 3px;"></i>
+                  <span>Create Resume profile</span>
+                </li>
+                <li style="display: flex; gap: 8px; align-items: flex-start;">
+                  <i id="todo-dsa-check" class="fa-regular fa-square" style="margin-top: 3px;"></i>
+                  <span>Solve 10 DSA questions</span>
+                </li>
+                <li style="display: flex; gap: 8px; align-items: flex-start;">
+                  <i id="todo-quiz-check" class="fa-regular fa-square" style="margin-top: 3px;"></i>
+                  <span>Pass 1 Technical subject Quiz</span>
+                </li>
+                <li style="display: flex; gap: 8px; align-items: flex-start;">
+                  <i id="todo-apply-check" class="fa-regular fa-square" style="margin-top: 3px;"></i>
+                  <span>Apply for at least 1 job role</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+      
+      <!-- ==================== 2. JOB PORTAL VIEW ==================== -->
+      <section id="view-jobs" class="content-view">
+        <div class="job-search-panel">
+          <div class="search-input-wrapper">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="job-search-input" class="search-field" placeholder="Search jobs by title, company, skills, or tags..." onkeyup="appController.filterJobs()">
+          </div>
+          <select id="job-filter-type" class="filter-select" onchange="appController.filterJobs()">
+            <option value="All">All Job Types</option>
+            <option value="Full-time">Full-time</option>
+            <option value="Internship">Internship</option>
+          </select>
+          <select id="job-filter-workmode" class="filter-select" onchange="appController.filterJobs()">
+            <option value="All">All Work Modes</option>
+            <option value="Remote">Remote</option>
+            <option value="Hybrid">Hybrid</option>
+            <option value="On-site">On-site</option>
+          </select>
+        </div>
+        
+        <!-- Job Lists & Applied Tracker Tabs -->
+        <div class="prep-tab-bar" style="margin-bottom: 24px;">
+          <button class="prep-tab active" id="tab-job-listings" onclick="appController.toggleJobPortalTab('listings')">
+            Active Job Openings
+          </button>
+          <button class="prep-tab" id="tab-job-tracker" onclick="appController.toggleJobPortalTab('tracker')">
+            Application Status Board (<span id="job-tracker-badge">0</span>)
+          </button>
+        </div>
+        
+        <div id="job-portal-listings-panel">
+          <div id="job-portal-listings-container" class="jobs-list-layout">
+            <!-- Loaded Dynamically via JS -->
+          </div>
+        </div>
+        
+        <div id="job-portal-tracker-panel" style="display: none;">
+          <h3 class="card-title" style="margin-bottom: 12px;"><i class="fa-solid fa-chart-column"></i> Kanban Application Tracker</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px;">
+            Monitor your ongoing applications. You can simulate recruiters modifying your status in the <strong>Recruiter Panel</strong>.
+          </p>
+          
+          <div class="tracker-board">
+            <div class="tracker-column" data-status="Applied">
+              <div class="tracker-col-header">Applied <span class="badge badge-outline" id="count-Applied">0</span></div>
+              <div class="tracker-card-list" id="tracker-list-Applied"></div>
+            </div>
+            
+            <div class="tracker-column" data-status="Under Review">
+              <div class="tracker-col-header">Reviewing <span class="badge badge-outline" id="count-Review">0</span></div>
+              <div class="tracker-card-list" id="tracker-list-Review"></div>
+            </div>
+            
+            <div class="tracker-column" data-status="Interviewing">
+              <div class="tracker-col-header">Interviewing <span class="badge badge-outline" id="count-Interviewing">0</span></div>
+              <div class="tracker-card-list" id="tracker-list-Interviewing"></div>
+            </div>
+            
+            <div class="tracker-column" data-status="Offered">
+              <div class="tracker-col-header" style="color: var(--success); border-bottom-color: var(--success);">Offered <span class="badge badge-easy" id="count-Offered">0</span></div>
+              <div class="tracker-card-list" id="tracker-list-Offered"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ==================== 3. PREP ZONE VIEW ==================== -->
+      <section id="view-prep" class="content-view">
+        <div class="prep-tab-bar">
+          <button class="prep-tab active" data-prep="aptitude" onclick="appController.switchPrepCategory('aptitude')">
+            Aptitude & Logic
+          </button>
+          <button class="prep-tab" data-prep="technical" onclick="appController.switchPrepCategory('technical')">
+            Technical Core
+          </button>
+          <button class="prep-tab" data-prep="hr" onclick="appController.switchPrepCategory('hr')">
+            HR Behavioral & Interview Coach
+          </button>
+        </div>
+        
+        <div class="grid-main-side">
+          
+          <!-- Study Notes Panel -->
+          <div class="card card-primary">
+            <div class="card-header-flex">
+              <h3 class="card-title" id="prep-notes-title"><i class="fa-solid fa-book-open"></i> Study Notes</h3>
+            </div>
+            <div id="prep-notes-container" class="notes-scroll-box">
+              <!-- Loaded dynamically -->
+            </div>
+          </div>
+          
+          <!-- Interactive Quiz OR Interview Chatbot Side panel -->
+          <div>
+            <!-- Quiz Card -->
+            <div class="card" id="prep-interactive-card">
+              <div class="card-header-flex">
+                <h3 class="card-title" id="quiz-title-head"><i class="fa-solid fa-circle-question"></i> Practice Quiz</h3>
+                <span class="badge badge-outline" id="quiz-score-badge">0 / 0</span>
+              </div>
+              
+              <div class="quiz-wrapper" id="quiz-interactive-body">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+            
+            <!-- Chatbot Card (Visible when HR active) -->
+            <div class="chat-container" id="prep-chatbot-card" style="display: none;">
+              <div class="chat-header">
+                <div class="chat-bot-avatar"><i class="fa-solid fa-user-tie"></i></div>
+                <div class="chat-bot-title">
+                  <h4 id="chatbot-name-display">Elevate HR Coach</h4>
+                  <span>Active Simulation</span>
+                </div>
+              </div>
+              <div class="chat-messages-box" id="chatbot-messages-container">
+                <!-- Chat messages loaded here -->
+              </div>
+              <div class="chat-input-bar">
+                <input type="text" id="chatbot-text-input" class="chat-text-input" placeholder="Type your response to the HR Coach..." onkeydown="if(event.key === 'Enter') appController.sendChatMessage()">
+                <button class="btn btn-primary" onclick="appController.sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+      
+      <!-- ==================== 4. DSA TRACKER VIEW ==================== -->
+      <section id="view-dsa" class="content-view">
+        <div class="dsa-search-row">
+          <div class="search-input-wrapper">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="dsa-search-input" class="search-field" placeholder="Search by problem name, difficulty, or topic..." onkeyup="appController.filterDsa()">
+          </div>
+          
+          <select id="dsa-filter-topic" class="filter-select" onchange="appController.filterDsa()">
+            <option value="All">All Topics</option>
+            <option value="Arrays">Arrays</option>
+            <option value="Strings">Strings</option>
+            <option value="Linked Lists">Linked Lists</option>
+            <option value="Trees">Trees</option>
+            <option value="Graphs">Graphs</option>
+            <option value="Dynamic Programming">Dynamic Programming</option>
+          </select>
+          
+          <select id="dsa-filter-difficulty" class="filter-select" onchange="appController.filterDsa()">
+            <option value="All">All Difficulties</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+          
+          <button class="btn btn-primary" onclick="appController.openCustomDsaModal()">
+            <i class="fa-solid fa-plus"></i> Add Custom Problem
+          </button>
+        </div>
+        
+        <!-- Table container -->
+        <div class="card dsa-table-card">
+          <table class="dsa-table">
+            <thead>
+              <tr>
+                <th style="width: 60px; text-align: center;">Done</th>
+                <th>Problem</th>
+                <th>Topic</th>
+                <th>Difficulty</th>
+                <th>Practice Links</th>
+                <th style="width: 100px; text-align: center;">Revision</th>
+                <th style="width: 100px; text-align: center;">Notes</th>
+              </tr>
+            </thead>
+            <tbody id="dsa-sheet-table-body">
+              <!-- Dynamically populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+      
+      <!-- ==================== 5. COMPANY HUB VIEW ==================== -->
+      <section id="view-companies" class="content-view">
+        <div class="company-card-grid" id="company-hub-card-list">
+          <!-- Dynamically populated company selection cards -->
+        </div>
+        
+        <div class="card card-primary" id="company-detail-card" style="display: none;">
+          <div class="card-header-flex">
+            <h3 class="card-title" id="company-detail-name">Company Name Details</h3>
+            <button class="btn btn-secondary" onclick="document.getElementById('company-detail-card').style.display='none'"><i class="fa-solid fa-times"></i> Close Details</button>
+          </div>
+          
+          <div class="company-detail-panel">
+            <div class="grid-2">
+              <div>
+                <div class="detail-section-title"><i class="fa-solid fa-circle-check"></i> Eligibility Criteria</div>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; color: var(--text-secondary); font-size: 0.925rem;">
+                  <li><strong>Degrees:</strong> <span id="comp-elig-degree">--</span></li>
+                  <li><strong>CGPA Cutoff:</strong> <span id="comp-elig-cgpa">--</span></li>
+                  <li><strong>Active Backlogs:</strong> <span id="comp-elig-backlogs">--</span></li>
+                  <li><strong>Eligible Branches:</strong> <span id="comp-elig-branches">--</span></li>
+                </ul>
+              </div>
+              
+              <div>
+                <div class="detail-section-title"><i class="fa-solid fa-gauge-high"></i> Exam Framework & Duration</div>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; color: var(--text-secondary); font-size: 0.925rem;">
+                  <li><strong>Total Stages:</strong> <span id="comp-exam-stages">--</span></li>
+                  <li><strong>Typical Durations:</strong> <span id="comp-exam-duration">--</span></li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="grid-2">
+              <div>
+                <div class="detail-section-title"><i class="fa-solid fa-list-ol"></i> Step-by-Step Selection Rounds</div>
+                <div class="stages-list" id="comp-stages-container">
+                  <!-- JS generated stages items -->
+                </div>
+              </div>
+              
+              <div>
+                <div class="detail-section-title"><i class="fa-solid fa-diagram-project"></i> Exam Syllabus Details</div>
+                <div class="syllabus-row" id="comp-syllabus-container">
+                  <!-- JS generated syllabus subtopics -->
+                </div>
+              </div>
+            </div>
+            
+            <div>
+              <div class="detail-section-title"><i class="fa-solid fa-lightbulb" style="color: var(--warning);"></i> Anti-Failure Interview Hacks</div>
+              <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--text-secondary); font-size: 0.925rem;" id="comp-tips-container">
+                <!-- Tips items -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ==================== 6. RECRUITER PANEL VIEW ==================== -->
+      <section id="view-recruiter" class="content-view">
+        <div class="grid-main-side">
+          
+          <!-- Applicants Manager -->
+          <div class="card card-primary">
+            <h3 class="card-title" style="margin-bottom: 16px;"><i class="fa-solid fa-users"></i> Applicant Status Management</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px;">
+              As a mock Recruiter, review job applications submitted on the Job Portal, inspect student qualifications, and advance/reject their interview states.
+            </p>
+            
+            <div style="overflow-x: auto;">
+              <table class="dsa-table" id="recruiter-applicants-table">
+                <thead>
+                  <tr>
+                    <th>Applicant</th>
+                    <th>Role Applied</th>
+                    <th>Company</th>
+                    <th>CGPA</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="recruiter-applicants-table-body">
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- Post Custom Job Openings -->
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom: 16px;"><i class="fa-solid fa-square-plus"></i> Post a Mock Job</h3>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 16px;">
+              Create your own job listing. It will immediately appear on the Job Portal, and you can apply to it.
+            </p>
+            
+            <form id="recruiter-post-job-form" onsubmit="appController.handlePostMockJob(event)">
+              <div class="form-group">
+                <label class="form-label">Job Title</label>
+                <input type="text" id="post-title" class="form-control" placeholder="e.g. Associate Software Engineer" required>
+              </div>
+              
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Company Name</label>
+                  <input type="text" id="post-company" class="form-control" placeholder="e.g. Netflix, Meta" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Location</label>
+                  <input type="text" id="post-location" class="form-control" placeholder="e.g. Bangalore, Remote" required>
+                </div>
+              </div>
+              
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Job Type</label>
+                  <select id="post-type" class="form-control">
+                    <option value="Full-time">Full-time</option>
+                    <option value="Internship">Internship</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Work Mode</label>
+                  <select id="post-workmode" class="form-control">
+                    <option value="Remote">Remote</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="On-site">On-site</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Experience Tier</label>
+                  <input type="text" id="post-experience" class="form-control" placeholder="e.g. Freshers (0 years)" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Salary Range</label>
+                  <input type="text" id="post-salary" class="form-control" placeholder="e.g. ₹12,00,000 / year" required>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Key Requirements (comma-separated)</label>
+                <input type="text" id="post-requirements" class="form-control" placeholder="e.g. React, Node.js, SQL">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Brief Description</label>
+                <textarea id="post-description" class="form-control form-control-textarea" placeholder="Explain the role responsibilities..." required></textarea>
+              </div>
+              
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Publish Opening <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+          
+        </div>
+      </section>
+      
+    </main>
+  </div>
+  
+  <!-- ==================== MODAL OVERLAYS ==================== -->
+  
+  <!-- 1. JOB DETAILS MODAL -->
+  <div class="modal-overlay" id="modal-job-details">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="detail-modal-title">Job Specifications</h3>
+        <button class="modal-close-btn" onclick="appController.closeModal('modal-job-details')"><i class="fa-solid fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 20px;">
+          <div class="company-logo-avatar" id="detail-modal-logo" style="width: 60px; height: 60px; font-size: 1.60rem;">G</div>
+          <div>
+            <h4 id="detail-modal-company" style="font-family: var(--font-heading); font-size: 1.25rem;">Google</h4>
+            <div style="display: flex; gap: 8px; align-items: center; color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px;">
+              <span id="detail-modal-location"><i class="fa-solid fa-map-marker-alt"></i> Bangalore</span>
+              <span>&bull;</span>
+              <span id="detail-modal-type"><i class="fa-solid fa-clock"></i> Full-time</span>
+              <span>&bull;</span>
+              <span id="detail-modal-workmode"><i class="fa-solid fa-house-laptop"></i> Hybrid</span>
+            </div>
+          </div>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+          <h5 style="margin-bottom: 8px; font-size: 0.95rem; color: var(--primary-color);">Salary Package</h5>
+          <p id="detail-modal-salary" style="font-weight: 600; font-size: 1.05rem;">₹18,00,000 - ₹28,00,000 / year</p>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+          <h5 style="margin-bottom: 8px; font-size: 0.95rem; color: var(--primary-color);">About the Role</h5>
+          <p id="detail-modal-desc" style="color: var(--text-secondary); font-size: 0.925rem; line-height: 1.5;">Description text here</p>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+          <h5 style="margin-bottom: 8px; font-size: 0.95rem; color: var(--primary-color);">Key Requirements</h5>
+          <ul id="detail-modal-requirements" style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--text-secondary); font-size: 0.925rem;">
+            <!-- LI items -->
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="appController.closeModal('modal-job-details')">Cancel</button>
+        <button class="btn btn-primary" id="detail-modal-apply-btn">Apply Now</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 2. APPLY MOCK PORTAL MODAL -->
+  <div class="modal-overlay" id="modal-job-apply">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Submit Application</h3>
+        <button class="modal-close-btn" onclick="appController.closeModal('modal-job-apply')"><i class="fa-solid fa-times"></i></button>
+      </div>
+      <form id="job-apply-form" onsubmit="appController.handleApplySubmit(event)">
+        <input type="hidden" id="apply-job-id">
+        <div class="modal-body">
+          <div style="background-color: rgba(99, 102, 241, 0.05); padding: 12px 16px; border-radius: 8px; border: 1px dashed var(--primary-color); margin-bottom: 20px;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">
+              You are applying for <strong id="apply-modal-job-title" style="color: var(--text-primary);">Frontend Engineer</strong> at <strong id="apply-modal-company-name" style="color: var(--text-primary);">Google</strong>.
+            </p>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="apply-name" class="form-control" value="Rekha" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="apply-email" class="form-control" value="rekha@student.edu" required>
+          </div>
+          
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Graduation Year</label>
+              <input type="number" id="apply-grad-year" class="form-control" value="2026" min="2020" max="2030" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Graduating CGPA</label>
+              <input type="number" id="apply-cgpa" class="form-control" value="8.5" step="0.01" min="0" max="10" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Resume Upload (Mock)</label>
+            <input type="file" id="apply-resume" class="form-control">
+            <small style="color: var(--text-muted); font-size: 0.75rem;">Upload any PDF/DOCX to simulate parsing or file tracking.</small>
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label">Why are you interested in this role?</label>
+            <textarea id="apply-cover-letter" class="form-control form-control-textarea" placeholder="Explain your core qualifications in 2-3 sentences..." required>I am a passionate software engineering student specializing in building high-quality web applications. I have solved multiple complex problems on Leetcode, completed fundamental SDE prep courses, and want to leverage my skills on this team.</textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="appController.closeModal('modal-job-apply')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- 3. ADD NOTES MODAL -->
+  <div class="modal-overlay" id="modal-dsa-notes">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>DSA Problem Notes</h3>
+        <button class="modal-close-btn" onclick="appController.closeModal('modal-dsa-notes')"><i class="fa-solid fa-times"></i></button>
+      </div>
+      <input type="hidden" id="notes-problem-id">
+      <div class="modal-body">
+        <h4 id="notes-problem-title" style="font-family: var(--font-heading); margin-bottom: 12px;">Problem Name</h4>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label">Study / Solution Notes</label>
+          <textarea id="notes-problem-textarea" class="form-control form-control-textarea" placeholder="Write down optimal time complexity details, tricky edge cases, or optimal algorithms (e.g. Kadane's, Sliding Window pointer increments)..." style="min-height: 200px;"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="appController.closeModal('modal-dsa-notes')">Close</button>
+        <button class="btn btn-primary" onclick="appController.saveProblemNote()">Save Notes</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 4. ADD CUSTOM DSA PROBLEM MODAL -->
+  <div class="modal-overlay" id="modal-custom-dsa">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Add Custom Problem</h3>
+        <button class="modal-close-btn" onclick="appController.closeModal('modal-custom-dsa')"><i class="fa-solid fa-times"></i></button>
+      </div>
+      <form id="custom-dsa-form" onsubmit="appController.handleCustomDsaSubmit(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Problem Title</label>
+            <input type="text" id="custom-dsa-title" class="form-control" placeholder="e.g. Subarray Sum Equals K" required>
+          </div>
+          
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Topic Area</label>
+              <select id="custom-dsa-topic" class="form-control">
+                <option value="Arrays">Arrays</option>
+                <option value="Strings">Strings</option>
+                <option value="Linked Lists">Linked Lists</option>
+                <option value="Trees">Trees</option>
+                <option value="Graphs">Graphs</option>
+                <option value="Dynamic Programming">Dynamic Programming</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Difficulty</label>
+              <select id="custom-dsa-difficulty" class="form-control">
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">LeetCode URL (Optional)</label>
+            <input type="url" id="custom-dsa-leetcode" class="form-control" placeholder="https://leetcode.com/problems/...">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">GeeksforGeeks URL (Optional)</label>
+            <input type="url" id="custom-dsa-gfg" class="form-control" placeholder="https://geeksforgeeks.org/problems/...">
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label">Description / Core Challenge</label>
+            <textarea id="custom-dsa-desc" class="form-control form-control-textarea" placeholder="Explain the constraints or key objective..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="appController.closeModal('modal-custom-dsa')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- ==================== CORE SCRIPTS ==================== -->
+  <script src="js/data/jobs.js"></script>
+  <script src="js/data/dsaSheet.js"></script>
+  <script src="js/data/prepContent.js"></script>
+  <script src="js/data/companies.js"></script>
+  <script src="js/app.js"></script>
+  
+</body>
+</html>
